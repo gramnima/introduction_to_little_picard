@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Little Picard Theorem</title>
+<meta name="claude:search" content="A mathematics page on the Little Picard Theorem in complex analysis. It covers the statement, examples, a proof by the modular function, lifting and Liouville's theorem, then the route to Great Picard, the meromorphic version and Fermat's equation for entire functions. Set in LaTeX type with SVG diagrams. A settings panel changes colours, text size and spacing. Presentation notes or lecture notes.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:wght@400;700&display=swap">
+<style>
+/* One dark palette in every theme, made for projection. Roles after Material 3 (surface, container, primary).
+   The mark colour is for omitted values and the lift h_f, nothing else. A dashed line means "still to be constructed". */
+:root,:root[data-theme]{color-scheme:dark;
+--bg:#121317;--ink:#f2f2ec;--soft:#b9bcc6;--cont:#262930;--tint:#34459a;--mark:#ffd166;
+--line:color-mix(in srgb,var(--ink) 20%,var(--bg));--fs:19px;--lh:2;--gap:400px;--ls:.02em;--ws:.16em;--k:1;--kt:1}
+/* Fonts to compare: cm (as is), a (thicker and larger), b (sans), c (screen serif). Equations keep the KaTeX fonts in every one;
+   in figure labels, $...$ marks the equation part. */
+:root{--body:KaTeX_Main,"Noto Serif TC","Latin Modern Roman","Times New Roman",serif;--head:var(--body);--hw:400;--wt:0px;--fx:1;--ms:1em}
+:root[data-font=a]{--wt:.35px;--fx:1.1}
+:root[data-font=b]{--body:"Source Sans 3","Noto Sans TC",system-ui,sans-serif;--hw:600;--ms:1.1em}
+:root[data-font=c]{--body:"Source Serif 4","Noto Serif TC",Georgia,serif;--ms:1.08em}
+*{box-sizing:border-box;min-width:0}
+/* One typeface for prose, formulas and figures: KaTeX's Computer Modern */
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(var(--fs)*var(--fx))/var(--lh) var(--body);-webkit-text-stroke-width:var(--wt);letter-spacing:var(--ls);word-spacing:var(--ws);overflow-x:clip}
+.katex,svg text{letter-spacing:0;word-spacing:0}
+section,header>div{width:min(1080px,100% - max(10vw,32px));margin:auto}
+section{padding:calc(min(var(--gap),70vw)/2) 0;border-top:1px solid var(--line)}
+h1,h2,h3{font-family:var(--head)}h2{font-size:calc(clamp(30px,3.6vw,38px)*var(--kt));font-weight:var(--hw);line-height:1.2;margin:0 0 32px;text-wrap:balance}h3{font-size:calc(21px*var(--k));line-height:1.3;margin:32px 0 8px}
+p,ul,ol{margin:0 0 24px;max-width:62ch}ul,ol{padding-left:1.3em}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px clamp(32px,6vw,80px);align-items:start}
+.stack{display:grid;gap:64px}.next{margin-top:calc(min(var(--gap),70vw)/2)}
+.md{white-space:pre-wrap}.md.ok{white-space:normal}.md>:first-child{margin-top:0}.md>:last-child{margin-bottom:0}
+.katex{font-size:var(--ms)}.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:16px 0}.nb{white-space:nowrap}
+blockquote{margin:16px 0;padding:20px 24px;background:var(--cont);border-radius:12px}blockquote p{margin:0;max-width:none}
+figure{margin:0}figure svg{display:block;overflow:visible;width:100%;max-width:480px;margin:auto}
+svg text{font:calc(15px*var(--kf,1)) var(--body);fill:var(--ink);stroke:var(--ink);stroke-width:calc(var(--wt)*.8)}svg .m{font-family:KaTeX_Main,serif;font-weight:400}svg .i{font-family:KaTeX_Math,serif;font-style:italic}svg .b{font-family:KaTeX_AMS,serif}svg .r{fill:var(--mark);stroke:var(--mark)}svg .s{fill:var(--soft);stroke:var(--soft)}
+.ln{stroke:var(--ink);stroke-width:1.1;fill:none}.hole{fill:var(--bg);stroke:var(--mark);stroke-width:2.4}.disc,.box,.val{fill:var(--tint)}.ref{fill:none}#flow .box{fill:var(--cont)}
+@media (max-width:520px),(max-width:760px) and (pointer:coarse){.two{grid-template-columns:minmax(0,1fr);gap:28px}body{font-size:calc(18px*var(--k))}figure svg{width:calc(100% + 20px);margin-inline:-10px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header>div{padding:clamp(48px,7vw,96px) 0 calc(min(var(--gap),70vw)/2)}h1{font-size:calc(clamp(42px,6.6vw,76px)*var(--kt));font-weight:var(--hw);line-height:1.05;letter-spacing:-.01em;margin:0 0 16px;text-wrap:balance}
+header .md{font-size:1.3em;line-height:1.7}#statement{text-align:center}#statement p{max-width:none}
+</style>
+<header id="statement"><div class="chunk"><h1>Little Picard Theorem</h1><div>
+<div class="md">If an entire function $f$ **omits two distinct values** $a$ and $b$,  
+then $f$ must be constant.</div>
+<figure style="margin-top:56px"><svg id="fmap" viewBox="4 30 392 168" style="width:100%;max-width:720px;margin:0 auto" role="img" aria-label="f maps the complex plane into the plane with two points a and b removed"></svg></figure></div></div></header>
+
+<section id="examples"><h2 class="md">Example 1: $f(z)=z$</h2>
+<div class="two chunk"><div class="md">$f(\mathbb{C})=\mathbb{C}$, so $f$ **omits no value**.</div>
+<figure><svg id="ex1" viewBox="-26 0 532 234" role="img" aria-label="The whole plane is shaded: every value is taken"></svg></figure>
+</div>
+<h2 class="md next">Example 2: $f(z)=e^z$</h2>
+<div class="two chunk"><div class="md">$e^{\log r+i\theta}=re^{i\theta}$, so $e^z$ **omits only $0$**.</div>
+<figure><svg id="ex2" viewBox="-26 0 532 234" role="img" aria-label="The plane is shaded except for a hole at 0"></svg></figure></div>
+<h2 class="md next">Example 3: $e^{u(z)}\neq 1$</h2>
+<div class="two chunk"><div><div class="md">Suppose $u$ is entire and $e^{u(z)}\neq 1$ for every $z$.  
+Since also $e^{u(z)}\neq 0$, the function $e^u$ **omits two distinct values**.</div>
+<figure style="margin-top:20px"><svg id="chain3" viewBox="0 8 400 62" role="img" aria-label="Omits 0 and 1, so by Little Picard e to the u is constant, so by differentiating u is constant"></svg></figure></div>
+<figure><svg id="ex3" viewBox="-26 0 532 234" role="img" aria-label="The plane is shaded except for holes at 0 and 1"></svg></figure></div></section>
+
+<section id="outline"><h2>Outline of the proof</h2><div class="two chunk">
+<div class="md">### Idea: lift to a bounded space
+
+1. $f$ may be **unbounded**.
+2. Factor $f=p\circ h_f$ through $\mathbb{D}$.
+3. $|h_f|\lt 1$ $\Rightarrow$ $h_f$ constant $\Rightarrow$ $f$ constant.</div>
+<figure><svg id="factor" viewBox="0 0 400 150" role="img" aria-label="h goes from C to D, p goes from D to C minus a and b, and their composition is f"></svg></figure></div>
+</section>
+
+<section id="proof"><h2 class="md">Construct $p$ and $h_f$</h2><div class="chunk">
+<figure><svg id="lift" viewBox="0 0 440 400" role="img" aria-label="Diagram: from D down through H and C minus 0 and 1 to C minus a and b, by the Cayley map, the modular function and the normalizing map. f goes from C to C minus a and b, and its lift h goes from C to D"></svg></figure>
+</div><h2 class="next">Steps of the proof</h2><div class="chunk">
+<figure><svg id="flow" viewBox="0 0 576 560" style="max-width:864px" role="img" aria-label="Flowchart of the five proof steps on the right, with the input each step uses on the left"></svg></figure></div></section>
+
+<section id="liouville"><h2>Compared with Liouville’s theorem</h2><div class="stack chunk">
+<div class="md">### Liouville’s theorem
+
+> Every **bounded** entire function must be constant.</div>
+<div class="md">### Little Picard Theorem
+
+> Every entire function that **omits two distinct values** must be constant.</div></div>
+</section>
+
+<style>
+/* Great Picard: one tall flowchart. Each step fills the screen, name at the middle left, statement on the right */
+.step{position:relative}.step .name{margin:0;padding:18px 12px;text-align:center;background:var(--tint);border-radius:10px}.step .by{margin:0;line-height:1.7;white-space:nowrap}.step .md{margin-top:10px}
+.step blockquote{display:flex;flex-direction:column;justify-content:center;gap:24px;padding:32px 28px;font-size:1.1em;line-height:1.6;margin:16px 0 0}.paged .step blockquote p{white-space:nowrap}
+.by{position:relative;padding:28px 0 36px 68px}.by::before{content:"";position:absolute;left:43px;top:8px;bottom:12px;width:1.6px;background:var(--ink)}
+.by::after{content:"";position:absolute;left:38.3px;bottom:6px;width:11px;height:13px;background:var(--ink);clip-path:polygon(0 0,100% 0,50% 100%)}
+</style>
+<section id="great"><div class="chunk tall"><h2>Great Picard Theorem</h2><h3>The process of the proof</h3>
+<div class="step"><h3 class="name">Little Picard Theorem</h3><div class="md">> Every entire function that **omits two distinct values** must be constant.</div></div>
+<div class="step"><p class="by">Zalcman’s lemma<br>Hurwitz’s theorem</p><h3 class="name">Montel’s theorem</h3><div class="md">> Let $\mathcal{F}$ be a family of analytic functions defined on a domain $\Omega\subset\mathbb{C}$.
+>
+> If there are two fixed complex numbers $a\neq b$  
+> such that $f(z)\notin\{a,b\}$ for all $f\in\mathcal{F}$ and all $z\in\Omega$,
+>
+> then $\mathcal{F}$ is a **normal family** on $\Omega$.</div></div>
+<div class="step"><p class="by">Scaled family<br>Maximum modulus theorem</p><h3 class="name">Great Picard Theorem</h3><div class="md">> In any neighborhood of an essential singularity,
+>
+> a holomorphic function assumes every complex value **infinitely often**,
+>
+> with **at most one possible exception**.</div></div></div></section>
+
+<section id="meromorphic"><h2>Meromorphic version of Little Picard</h2><div class="md chunk">> Let $f:\mathbb{C}\to\widehat{\mathbb{C}}$ be a non-constant meromorphic function.  
+> Then $f(\mathbb{C})$ **omits at most two values** in $\widehat{\mathbb{C}}$.
+
+### Example: $f(z)=\tan z$
+
+The equation $\tan z=\pm i$ has no solution, so $f$ omits $\{i,-i\}$.</div></section>
+
+<section id="fermat"><h2>Fermat’s Last Theorem</h2><div class="stack chunk"><div class="md">### Recall
+
+> If $n\ge 3$, then $x^n+y^n=z^n$ has no natural number solution.</div>
+<div class="md">### A complex function version
+
+> Let $f$ and $g$ be entire with $f(z)^n+g(z)^n=1$.  
+> If $n\ge 3$, then $f$ and $g$ **must be constant**.</div></div></section>
+
+<style>
+/* One chunk per page. A page is laid out 900 wide, then scaled to the window; --room is the height left under the heading */
+#pager{display:none}
+.paged body{height:100vh;overflow:hidden}.paged :is(section,header),.paged .chunk{display:none}
+.paged .now{display:block;position:absolute;top:0;left:0;width:900px;margin:0;padding:44px 0 0;border:0;transform-origin:0 0}
+.paged .now>.chunk.on{display:block;width:900px;margin:0;padding:0;transform-origin:0 0}.paged .now>.two.on,.paged .now>.stack.on{display:grid}
+.paged h2{font-size:calc(36px*var(--kt));margin:0 0 28px}.paged h1{font-size:calc(64px*var(--kt));margin-bottom:32px}.paged header figure{margin-top:32px!important}
+.paged .two{gap:48px}.paged .stack{gap:36px}.paged .chunk>.md>h3:first-child{margin-top:0}
+.paged :is(#lift,#flow){height:var(--room);max-width:none!important}
+/* Examples: text centred, the plane below it takes the height that is left */
+#examples div.md{text-align:center}#examples .md p{margin-inline:auto;text-wrap:balance}
+/* The plane sits at one place on all three pages: its bottom edge is 20% above the bottom of the screen, its name just below */
+.paged #examples.now{height:var(--page)}.paged #examples>.chunk.on{display:block;font-size:calc(19px*var(--k));line-height:min(var(--lh),1.65)}
+.paged #examples>.chunk>figure{position:absolute;left:0;bottom:15%;width:900px;height:32.6%}.paged #examples>.chunk>figure svg{width:100%;height:100%;max-width:none}
+.paged #chain3{width:calc(470px*var(--k));max-width:none}.paged #examples figure:has(#chain3){margin-top:2px!important}.paged #examples .md p{margin-bottom:0;max-width:none}.paged .now>h2:not(:has(+.on)){display:none}
+.paged :is(#ex1,#ex2,#ex3) text{font-size:calc(22px*var(--kf,1))}
+.paged .now>.tall.on{position:absolute;top:0;left:calc(-1*var(--m));width:calc(900px + 2*var(--m))!important;height:var(--page);overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;outline:none}
+.tall::-webkit-scrollbar{display:none}.paged .tall>h2,.paged .tall>h3{position:absolute;left:var(--m);top:44px;margin:0}.paged .tall>h3{top:calc(72px + 43px*var(--kt))}
+.paged .step{height:var(--page);margin:0 calc(var(--m) - 36px) 0 var(--m);--y:40%}/* --y: the middle of the name. The statement hangs below it on the right, starting a little before the name ends */
+.paged .step .name{position:absolute;left:0;top:calc(var(--y) - 46px);width:270px;height:92px;padding:0 4px;display:grid;place-items:center;font-size:calc(21px*var(--k)*var(--t,1));line-height:1.2}
+.paged .step .md{position:absolute;left:130px;right:36px;top:calc(var(--y) + 92px);margin:0}.paged .step blockquote{margin:0;padding:24px;gap:16px;font-size:calc(1.3em*var(--s,1))}
+.paged .step .by{position:absolute;left:0;top:0;width:800px;height:calc(var(--y) - 50px);padding:0 0 0 68px;display:grid;align-items:center;line-height:2.3;font-size:calc(20px*var(--k)*var(--t,1))}.paged .by::before{top:0;bottom:4px}.paged .by::after{bottom:0}
+.paged .step:not(:last-child)::after{content:"";position:absolute;left:43px;top:calc(var(--y) + 46px);bottom:0;width:1.6px;background:var(--ink)}
+.paged #pager{display:flex;align-items:center;position:fixed;right:64px;bottom:16px;z-index:5;color:var(--soft);font-size:16px;line-height:1;opacity:.7}
+#pager button{width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;font:26px/1 var(--body);cursor:pointer}#pager button:hover{background:var(--cont);color:var(--ink)}#pager button:disabled{opacity:.3;pointer-events:none}#pager span{min-width:3.6em;text-align:center}
+#pager button:focus-visible{outline:2px solid #b9c3ff;outline-offset:2px}.paged label[for=set-gap]{display:none!important}
+#gear{position:fixed;right:16px;bottom:16px;z-index:5;width:44px;height:44px;padding:10px;border:0;border-radius:50%;background:none;color:var(--soft);opacity:.45;cursor:pointer}#gear:hover,#gear:focus-visible{opacity:1;background:var(--cont)}
+/* The panel keeps its own colours, so it stays readable whatever is chosen */
+#panel{position:fixed;inset:0 0 0 auto;z-index:6;width:50vw;overflow-y:auto;padding:24px 32px 32px;background:rgb(24 26 32/.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#f2f2ec;border-left:1px solid #474b57;-webkit-text-stroke-width:0;font-size:16px;line-height:1.4}#panel[hidden]{display:none}
+#panel h2{font-size:24px;margin:0}#panel h3{font-size:16px;margin:22px 0 6px}#panel p{font-size:15px;margin:0 0 8px;color:#e2e4e9}
+#panel label{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}#panel output{min-width:3.6em;text-align:right}
+#panel input[type=color]{width:56px;height:34px;padding:2px;border:1px solid #6b7080;border-radius:6px;background:none;cursor:pointer}#panel input[type=range]{flex:1;accent-color:#b9c3ff}
+#panel input[type=text]{width:100%;height:44px;padding:0 10px;font-size:16px;color:inherit;background:#121317;border:1px solid #6b7080;border-radius:8px}
+#panel button{min-height:44px;padding:0 14px;font:inherit;color:inherit;background:#343843;border:0;border-radius:8px;cursor:pointer}#panel button:hover{background:#454a58}#panel button[aria-pressed=true]{background:#4a5cc0}#panel .row{display:flex;flex-wrap:wrap;gap:8px}
+#panel :focus-visible,#gear:focus-visible{outline:2px solid #b9c3ff;outline-offset:2px}
+#colours,#sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));column-gap:40px}
+@media(max-width:700px){#panel{inset:auto 0 0 0;width:auto;height:50vh;height:50dvh;padding:18px 18px 28px;border-left:0;border-top:1px solid #474b57}}
+@media print{#gear,#panel,#pager{display:none}}
+</style>
+<nav id="pager" aria-label="Pages"><button id="prev" aria-label="Previous page" title="Previous (← or A)">‹</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Next page" title="Next (→ or D)">›</button></nav>
+<button id="gear" aria-label="Settings" aria-expanded="false" aria-controls="panel" title="Settings (S)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+<aside id="panel" aria-label="Settings" hidden>
+<div class="row" style="justify-content:space-between;align-items:center"><h2>Settings</h2><button id="close">Close</button></div>
+<h3>Presets</h3><div class="row" id="presets"></div>
+<h3>Font (press F to switch)</h3><div class="row" id="fonts"></div>
+<h3>Colours</h3><div id="colours"></div>
+<h3>Contrast</h3><p id="contrast" aria-live="polite"></p>
+<h3>Text and spacing</h3><div id="sizes"></div>
+<h3>Move to another computer</h3><p>Settings are saved in this browser only. Copy them here, then paste them there.</p>
+<div class="row"><button id="copy">Copy settings</button><button id="reset">Reset</button></div>
+<label for="paste" style="min-height:0;margin:14px 0 6px">Paste settings</label><input type="text" id="paste" autocomplete="off" spellcheck="false">
+</aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script>
+const phone=matchMedia('(max-width:520px),(max-width:760px) and (pointer:coarse)');/* small screens scroll, all others turn pages */
+{ // Markdown + LaTeX: set the math aside, run Markdown, put the typeset math back
+for(const el of document.querySelectorAll('.md')){const m=[],
+ src=el.textContent.replace(/\$\$([\s\S]+?)\$\$|\$([^$]+?)\$([.,;:]*)/g,(_,d,i,q)=>{m.push(katex.renderToString(d||i,{displayMode:!!d,throwOnError:false}));return`@@${m.length-1}@@${q||''}`});
+ el.innerHTML=(el.matches('h2')?marked.parseInline(src):marked.parse(src)).replace(/@@(\d+)@@([.,;:]*)/g,(_,k,q)=>m[k].includes('katex-display')?m[k]+q:`<span class="${m[k].match(/<annotation[^>]*>([^]*?)<\/annotation>/)[1].length<34?'nb':''}">${m[k]}${q}</span>`);el.classList.add('ok')}
+}
+{ // Figures. In labels, _x_ is math italic; ℂ, ℍ, 𝔻 use the KaTeX blackboard font
+const $=(id,h)=>document.getElementById(id).innerHTML=h,
+ fmt=s=>s.replace(/\$([^$]+)\$/g,'<tspan class="m">$1</tspan>').replace(/_h_/g,'<tspan class="i">h</tspan><tspan class="i" font-size="70%" dy=".32em">f</tspan><tspan dy="-.224em">\u200b</tspan>').replace(/_([^_]+)_/g,'<tspan class="i">$1</tspan>').replace(/ℂ/g,'<tspan class="b">C</tspan>').replace(/ℍ/g,'<tspan class="b">H</tspan>').replace(/𝔻/g,'<tspan class="b">D</tspan>'),
+ T=(x,y,s,a='middle',c='')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${fmt(s)}</text>`,
+ defs=k=>`<defs><marker id="a${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="var(--ink)"/></marker><marker id="m${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="var(--mark)"/></marker></defs>`,
+ A=(k,d,x='')=>`<path class="ln" d="${d}" marker-end="url(#${x.includes('--mark')?'m':'a'}${k})" ${x}/>`,
+ hole=(x,y)=>`<circle class="hole" cx="${x}" cy="${y}" r="6"/>`;
+const plane=(id,W,H,cx,cy,holes,label)=>$(id,defs(id)+`<rect x="20" y="22" width="${W-40}" height="${H-34}" class="val" rx="12"/>`+A(id,`M12 ${cy}H${W-10}`)+A(id,`M${cx} ${H-8}V8`)
+ +`<g>`+T(cx+10,19,'$Im$','start')+T(W-5,cy+5,'$Re$','start')+T(W/2,H+15,label)+holes.map(([x,y,s,dx,dy])=>T(x+dx,y+dy,s,'middle','r')).join('')+'</g>'+holes.map(([x,y])=>hole(x,y)).join(''));
+plane('ex1',480,210,200,115,[],'$_f_(ℂ) = ℂ$');
+plane('ex2',480,210,200,115,[[200,115,'$0$',-17,24]],'$_f_(ℂ) = ℂ ∖ {0}$');
+plane('ex3',480,210,200,115,[[200,115,'$0$',-17,24],[290,115,'$1$',0,28]],'values of $exp _u_$');
+
+$('fmap',defs('f')+'<ellipse class="disc" cx="80" cy="100" rx="76" ry="66"/>'+T(80,190,'ℂ')+A('f','M162 82Q200 52 236 80')+T(199,54,'_f_')
+ +'<ellipse class="disc" cx="320" cy="100" rx="76" ry="66"/>'+hole(290,94)+hole(350,94)+T(290,122,'_a_','middle','r')+T(350,122,'_b_','middle','r')+T(320,190,'$ℂ ∖ {_a_,_b_}$'));
+(document.getElementById('chain3').redraw=k=>{const w=[74,76,68].map(x=>x*k),g=7,L=(400-w[0]-w[1]-w[2]-4*g)/2,a=w[0]+g,b=a+L+g,c=b+w[1]+g,d=c+L+g;// the arrows give way as the text grows
+$('chain3',defs('c')+T(w[0]/2,43,'omits $0, 1$')+A('c',`M${a} 38H${a+L}`)+T(a+L/2,29,'Little')+T(a+L/2,43+11*k+5,'Picard')+T(b+w[1]/2,43,'$exp _u_ = _c_$')+A('c',`M${c} 38H${c+L}`)+T(c+L/2,29,'$_d_/_dz_$')+T(d+w[2]/2,43,'_u_ const.'))})(1);
+$('factor',`<style>#factor text{font-size:calc(21px*var(--kf,1))}</style>`+defs('k')+T(28,57,'ℂ')+T(166,57,'𝔻')+T(340,57,'$ℂ ∖ {_a_,_b_}$')+A('k','M46 50H148','stroke-dasharray="6 5" style="stroke:var(--mark)"')+A('k','M184 50H284')+T(97,36,'_h_','middle','r')+T(234,36,'_p_')+A('k','M28 72C60 128 300 128 338 74')+T(184,140,'_f_'));
+{const x=262,Y=[36,142,248,354],n=['𝔻','ℍ','$ℂ ∖ {0,1}$','$ℂ ∖ {_a_,_b_}$'],m=[['_κ_','Cayley map'],['_λ_','modular function'],['_N_','normalize']];
+$('lift',`<style>#lift text{font-size:calc(17px*var(--kf,1))}#lift .n text{font-size:calc(22px*var(--kf,1))}</style>`+defs('l')+'<g class="n">'+T(46,354,'ℂ')+n.map((t,i)=>T(x,Y[i],t)).join('')+m.map(([k],i)=>T(x-18,Y[i]+58,k)).join('')+T(116,188,'_h_','middle','r')+T(130,382,'_f_')+'</g>'
+ +m.map(([,t],i)=>A('l',`M${x} ${Y[i]+12}V${Y[i+1]-24}`)+T(x+12,Y[i]+56,t,'start')).join('')+A('l','M56 332L242 40','stroke-dasharray="6 5" style="stroke:var(--mark)"')+A('l','M64 347H206'))}
+
+{const flow=()=>{const DY=phone.matches?[5,15]:[7,19],w=phone.matches?176:310,bh=phone.matches?54:62,D=phone.matches?78:84,Y=r=>4+r*D,Lx=4,Rx=w+44,one=(a,b)=>phone.matches?[a,b]:[a+' '+b],box=(x,r,c,a,b,h=bh)=>`<rect rx="8" class="${c}" x="${x}" y="${Y(r)}" width="${w}" height="${h}"/>`+(c=='ref'?(y=>b?T(x+w-12,y-DY[0],a,'end','s')+T(x+w-12,y+DY[1],b,'end','s'):T(x+w-12,y+5,a,'end','s'))(Y(r)+h/2):b?T(x+w/2,Y(r)+h/2-DY[0],a)+T(x+w/2,Y(r)+h/2+DY[1],b):T(x+w/2,Y(r)+h/2+5,a)),
+ dn=(r,h=bh)=>A('w',`M${Rx+w/2} ${Y(r)+h}V${Y(r+(h>bh?2:1))-2}`),rt=(r,d=1)=>A('w',`M${Lx+w} ${Y(r)+bh/2}H${Rx-2}`);
+$('flow',`<style>#flow text{font-size:calc(${phone.matches?14:19}px*var(--kf,1))}</style>`+defs('w')+box(Lx,0,'ref',...one('[Ahlfors, Ch. 7,','§3.4–3.5]'))+box(Rx,0,'box','1. $_λ_ : ℍ → ℂ ∖ {0,1}$','covering map')
+ +box(Lx,1,'ref','Cayley map _κ_,','normalize _N_')+box(Rx,1,'box','2. $_p_ : 𝔻 → ℂ ∖ {_a_,_b_}$','$_p_ = _N_ ∘ _λ_ ∘ _κ_$')
+ +box(Lx,2,'box','Given $_f_ : ℂ → ℂ ∖ {_a_,_b_}$','entire')+box(Lx,3,'ref','Lifting theorem','(ℂ simply connected)')+box(Rx,2,'box','3. $_h_ : ℂ → 𝔻, _p_ ∘ _h_ = _f_$','continuous lift',D+bh)
+ +box(Lx,4,'ref','Local inverses of _λ_','[Ahlfors, Ch. 8, §3.1]')+box(Rx,4,'box',...one('4. _h_ is holomorphic','(entire)'))
+ +box(Lx,5,'ref','Liouville’s theorem')+box(Rx,5,'box','5. _h_ and _f_ are constant')
+ +dn(0)+dn(1)+dn(2,D+bh)+dn(4)+rt(0)+rt(1)+rt(2,0)+rt(3)+rt(4)+rt(5));
+document.getElementById('flow').setAttribute('viewBox',`0 0 ${2*w+48} ${5*D+bh+8}`)};flow();phone.addEventListener('change',flow)}
+
+}
+{ // Settings: colours, text size and spacing, kept in this browser
+const $=i=>document.getElementById(i),root=document.documentElement.style,KEY='picard-settings',
+ colours={bg:'Background',ink:'Text',soft:'Side notes',tint:'Filled areas',cont:'Theorem boxes',mark:'Omitted values, h_f'},
+ sizes={fs:['Text size',16,32,1,'px'],ts:['Title size',24,60,1,'px'],lh:['Line height',1.2,2.6,.1,''],ls:['Letter spacing',0,.1,.01,'em'],ws:['Word spacing',0,.5,.02,'em'],gap:['Section gap',80,900,20,'px']},
+ fonts={cm:'Current',a:'A Thicker',b:'B Source Sans',c:'C Source Serif'},
+ base={font:'cm',bg:'#121317',ink:'#f2f2ec',soft:'#b9bcc6',tint:'#34459a',cont:'#262930',mark:'#ffd166',fs:19,ts:36,lh:2,ls:.02,ws:.16,gap:400},
+ presets={Chalk:{},Coral:{mark:'#ffb3a7'},Board:{bg:'#14211d',ink:'#f3f4ea',soft:'#b7c4bb',tint:'#2b5f50',cont:'#22342e',mark:'#ffe08a'},Black:{bg:'#000000',ink:'#ffffff',soft:'#c4c4c4',tint:'#2f46b0',cont:'#242424',mark:'#ffd84d'},Paper:{bg:'#fffff8',ink:'#111111',soft:'#57574f',tint:'#dfe3ff',cont:'#f1f1e6',mark:'#b3261e'}},
+ clean=o=>{const r={...base};if(Object.hasOwn(fonts,o?.font))r.font=o.font;for(const k in colours)if(/^#[0-9a-f]{6}$/i.test(o?.[k]))r[k]=o[k];for(const k in sizes){const v=Number(o?.[k]);if(o?.[k]!=null&&isFinite(v))r[k]=Math.min(sizes[k][2],Math.max(sizes[k][1],v))}return r},
+ lum=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0),
+ ratio=(a,b)=>{const[x,y]=[lum(a),lum(b)].sort((p,q)=>q-p);return(x+.05)/(y+.05)};
+let now=base;try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&!o.v&&o.gap==500)delete o.gap;/* the old default */now=clean(o)}catch{}
+$('colours').innerHTML=Object.entries(colours).map(([k,n])=>`<label for="set-${k}">${n}<input type="color" id="set-${k}"></label>`).join('');
+$('sizes').innerHTML=Object.entries(sizes).map(([k,[n,a,b,st]])=>`<label for="set-${k}">${n}<input type="range" id="set-${k}" min="${a}" max="${b}" step="${st}"><output id="out-${k}"></output></label>`).join('');
+$('fonts').innerHTML=Object.entries(fonts).map(([k,n])=>`<button data-f="${k}">${n}</button>`).join('');
+$('presets').innerHTML=Object.keys(presets).map(n=>`<button data-p="${n}">${n}</button>`).join('');
+const apply=(o,save=true)=>{now=clean(o);document.documentElement.dataset.font=now.font;document.querySelectorAll('#fonts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==now.font));
+ for(const k in colours){root.setProperty('--'+k,now[k]);$('set-'+k).value=now[k]}
+ for(const k in sizes){const t=now[k]+sizes[k][4];root.setProperty('--'+k,t);if(k=='fs')root.setProperty('--k',now.fs/19*(now.font=='a'?1.1:1));if(k=='ts')root.setProperty('--kt',now.ts/36);$('set-'+k).value=now[k];$('out-'+k).textContent=t}
+ $('contrast').innerHTML=[['Text on background','ink','bg'],['Text on filled areas','ink','tint'],['Omitted values on filled areas','mark','tint']].map(([n,a,b])=>{const r=ratio(now[a],now[b]);return`${n}: ${r.toFixed(1)}${r<4.5?' (hard to read, aim for 4.5)':''}`}).join('<br>');
+ if(save)try{localStorage.setItem(KEY,JSON.stringify({...now,v:2}))}catch{}};
+apply(now,false);
+const show=v=>{$('panel').hidden=!v;$('gear').setAttribute('aria-expanded',v);(v?$('close'):$('gear')).focus()};
+$('gear').onclick=()=>show($('panel').hidden);
+addEventListener('click',e=>{if(!$('panel').hidden&&!e.target.closest('#panel,#gear')){e.preventDefault();e.stopPropagation();show(false)}},true);/* a click on the page closes the panel */
+$('close').onclick=()=>show(false);
+$('panel').addEventListener('input',e=>{const k=e.target.id.replace('set-','');
+ if(k in base)apply({...now,[k]:e.target.value});
+ else if(k=='paste')try{apply(JSON.parse(e.target.value));e.target.value=''}catch{}});
+$('presets').onclick=e=>{const n=e.target.dataset.p;if(n)apply({...base,...presets[n],font:now.font,...Object.fromEntries(Object.keys(sizes).map(k=>[k,now[k]]))})};
+$('fonts').onclick=e=>{const f=e.target.dataset.f;if(f)apply({...now,font:f})};
+$('reset').onclick=()=>apply(base);
+$('copy').onclick=async()=>{const t=JSON.stringify(now);try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('paste').value=t;$('paste').select();$('copy').textContent='Copy the text below'}setTimeout(()=>$('copy').textContent='Copy settings',2500)};
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const typing=e.target.matches('input[type=text]');if(e.key=='Escape'&&!$('panel').hidden)show(false);else if(e.code=='KeyF'&&!typing){const k=Object.keys(fonts);apply({...now,font:k[(k.indexOf(now.font)+1)%k.length]})}else if(e.code=='KeyS'&&!typing)show($('panel').hidden)});
+}
+{ // Pages: ← → or A D (by key position, so a Chinese input method does not matter), Page Up / Page Down for clickers
+const $=i=>document.getElementById(i),html=document.documentElement,pages=[...document.querySelectorAll('.chunk')],tall=document.querySelector('.tall'),last=tall.querySelectorAll('.step').length-1;let step=0,idle;/* step: which screen of the tall page */
+let n=Math.min(pages.length,Math.max(1,parseInt(location.hash.slice(1))||1))-1;
+/* Figure labels follow the text size, up to the point where they would hit a line, a box edge or each other */
+const clashes=v=>{const b=v.viewBox.baseVal,P=[...v.querySelectorAll('.ln')].flatMap(l=>{const L=l.getTotalLength();return Array.from({length:41},(_,i)=>l.getPointAtLength(L*i/40))}),
+ B=[...v.querySelectorAll('rect')].map(r=>r.getBBox()),t=[...v.querySelectorAll('text')].map(e=>{const r=e.getBBox(),h=r.height*.2;return{x:r.x,y:r.y+h,r:r.x+r.width,b:r.y+r.height-h}});let c=0;
+ t.forEach((q,i)=>{if(q.x<b.x-2||q.r>b.x+b.width+2||q.y<b.y-2||q.b>b.y+b.height+2)c++;if(P.some(p=>p.x>q.x-3&&p.x<q.r+3&&p.y>q.y&&p.y<q.b))c++;
+  for(const r of B){const x=(q.x+q.r)/2,y=(q.y+q.b)/2;if(x>r.x&&x<r.x+r.width&&y>r.y&&y<r.y+r.height&&(q.x<r.x+5||q.r>r.x+r.width-5||q.y<r.y+2||q.b>r.y+r.height-2))c++}
+  for(const h of v.querySelectorAll('.hole')){const x=+h.getAttribute('cx'),y=+h.getAttribute('cy');if(Math.hypot(x-Math.max(q.x,Math.min(x,q.r)),y-Math.max(q.y,Math.min(y,q.b)))<8)c++}
+  for(const o of t.slice(i+1))if(q.x<o.r+4&&o.x<q.r+4&&q.y<o.b&&o.y<q.b)c++});return c},
+labels=root=>{const k=parseFloat(getComputedStyle(html).getPropertyValue('--k'))||1;for(const v of root.querySelectorAll('figure svg')){if(v.id=='chain3'&&root!=document){v.style.setProperty('--kf',1);v.redraw(1);continue}/* here the whole drawing scales with the text */const set=x=>{v.style.setProperty('--kf',x);v.redraw?.(x)};set(1);if(k<=1){set(k);continue}
+ const ok=clashes(v);let x=k;for(;x>1;x-=.04){set(x);if(clashes(v)<=ok)break}set(Math.max(1,x))}};
+const fit=()=>{if(!html.classList.contains('paged'))return labels(document);labels(pages[n]);const c=pages[n],s=c.parentElement,W=innerWidth,H=innerHeight,z=Math.min(W*.88/900,H/540),h=c.previousElementSibling,
+ room=H/z-44-(h?h.offsetHeight+28:0)-52;let k=1;
+ s.style.transform=`translateX(${(W-900*z)/2}px) scale(${z})`;s.style.setProperty('--room',room+'px');s.style.setProperty('--page',H/z+'px');
+ if(s.id=='examples'){const K=parseFloat(getComputedStyle(html).getPropertyValue('--k'))||1;c.style.transform='none';c.style.width='';for(let t=K;t>.4;t-=.03){c.style.setProperty('--k',t);if([...c.children].filter(e=>e.tagName!='FIGURE').every(e=>{const f=H/z*.524-6-c.offsetTop-e.offsetHeight;e.style.transform=`translateY(${Math.max(0,f*.45)}px)`;return f>0}))break}return}
+ if(c==tall){s.style.setProperty('--m',(W/z-900)/2+'px');c.style.transform='';/* one clause per line: the statements shrink until no line wraps */const P=[...c.querySelectorAll('.step blockquote p')];for(let q=1;q>.3;q-=.01){s.style.setProperty('--s',q);if(P.every(e=>e.scrollWidth<=e.clientWidth&&e.parentElement.offsetHeight<=H/z*.6-130))break}
+ for(let t=1;t>.4;t-=.03){s.style.setProperty('--t',t);if([...c.querySelectorAll('.step')].every(e=>e.querySelector('.name').scrollHeight<=93&&e.querySelector('.name').scrollWidth<=270&&(e.querySelector('.by')?.scrollWidth||0)<=800))break}
+ c.scrollTo({top:step*c.clientHeight,behavior:'instant'});return}
+ for(;;k-=.02){c.style.width=900/k+'px';if(c.offsetHeight*k<=room+1||k<.4)break}
+ c.style.transform=`translateY(${Math.max(0,(room-c.offsetHeight*k)*.4)}px) scale(${k})`},
+ go=(i,at=0)=>{step=at;n=Math.min(pages.length-1,Math.max(0,i));document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));pages.forEach((e,j)=>e.classList.toggle('on',j==n));pages[n].parentElement.classList.add('now');
+ $('count').textContent=`${n+1} / ${pages.length}`;$('prev').disabled=!n;$('next').disabled=n==pages.length-1;try{history.replaceState(null,'','#'+(n+1))}catch{}fit()},
+ to=i=>{step=Math.min(last,Math.max(0,i));tall.scrollTo({top:step*tall.clientHeight,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})},
+ move=d=>{const i=d>0?Math.floor(step+.05)+1:Math.ceil(step-.05)-1;return pages[n]==tall&&i>=0&&i<=last?to(i):n+d in pages&&go(n+d,d<0?last:0)},
+ mode=on=>{html.classList.toggle('paged',on);if(on)scrollTo(0,0);if(!on)pages.forEach(e=>{e.style.removeProperty('--k');if(e.closest('#examples'))e.firstElementChild.style.transform='';e.style.width=e.style.transform=e.parentElement.style.transform=''});fit()};
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+// Scrolling is free. When it stops near a screen that it was moving towards, the magnet pulls it in
+let was=0,dir=0;tall.addEventListener('scroll',()=>{const y=tall.scrollTop;if(y!=was)dir=Math.sign(y-was);was=y;clearTimeout(idle);
+ idle=setTimeout(()=>{if(!tall.clientHeight)return;step=tall.scrollTop/tall.clientHeight;const i=Math.round(step),d=i-step;if(Math.abs(d)>.002&&(Math.abs(d)<.05||d*dir>0&&Math.abs(d)<.3))to(i)},130)});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.matches('input')||!html.classList.contains('paged'))return;
+ const d={ArrowRight:1,KeyD:1,PageDown:1,ArrowLeft:-1,KeyA:-1,PageUp:-1}[e.code||e.key];const v={ArrowDown:1,ArrowUp:-1}[e.code];if(d){e.preventDefault();move(d)}else if(v&&pages[n]==tall){e.preventDefault();to(v>0?Math.floor(step+.05)+1:Math.ceil(step-.05)-1)}});
+mode(!phone.matches);go(n);phone.addEventListener('change',()=>mode(!phone.matches));
+addEventListener('resize',fit);document.fonts.ready.then(fit);document.fonts.addEventListener('loadingdone',fit);
+new MutationObserver(fit).observe(html,{attributes:true,attributeFilter:['style','data-font']});
+addEventListener('beforeprint',()=>mode(false));addEventListener('afterprint',()=>mode(!phone.matches))}
+</script></body></html>
